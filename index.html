@@ -82,15 +82,19 @@ body.menu #held,body.menu #look{display:none}
 #count,#pop{position:fixed;left:0;right:0;text-align:center;pointer-events:none;text-shadow:2px 2px #000;color:#ffe14a}
 #count{top:18%;font-size:30px}#pop{top:calc(50% + 28px);font-size:20px}
 #pause{position:fixed;inset:0;display:none;z-index:8;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(0,0,0,.65)}#pause .k{width:240px}
+.dn{position:fixed;left:50%;top:44%;font-size:22px;font-weight:700;color:#fff;text-shadow:2px 2px #000;pointer-events:none;z-index:3;animation:dn .75s ease-out forwards}
+@keyframes dn{to{transform:translateY(-70px);opacity:0}}
+#hm{position:fixed;left:50%;top:50%;width:30px;height:30px;margin:-15px;pointer-events:none;opacity:0;--h:#fff;background:linear-gradient(45deg,transparent 45%,var(--h) 45% 55%,transparent 55%),linear-gradient(-45deg,transparent 45%,var(--h) 45% 55%,transparent 55%);-webkit-mask:radial-gradient(circle,transparent 5px,#000 6px);mask:radial-gradient(circle,transparent 5px,#000 6px)}
+#hm.on{opacity:1}
 </style>
 </head>
 <body>
 <div id="hud"><div id="ar"></div><div id="hp"></div><div id="food" style="font-size:13px;letter-spacing:1px"></div><div id="info"></div></div>
-<div id="bar"></div><div id="cross"></div><div id="atk"><div id="atkb"></div></div><div id="eat"><div id="eatb"></div></div><div id="flash"></div>
+<div id="bar"></div><div id="cross"></div><div id="hm"></div><div id="atk"><div id="atkb"></div></div><div id="eat"><div id="eatb"></div></div><div id="flash"></div>
 <div id="banner"></div><div id="pause"><h2>Game paused</h2><button class="k" id="resume">Back to game</button><button class="k" id="quit">Main menu</button></div><div id="count"></div><div id="pop"></div><div id="look"></div><div id="held"></div><div id="htip"></div>
 <div id="shop"><h2 id="shoph"></h2><div id="goods" class="row"></div><button class="k" id="next">Start next wave</button></div>
 <div id="menu"><div><h1>BLOCK PVP 3D</h1><button class="k" id="keytip" style="width:auto;padding:4px 10px;font-size:12px">Tip: change your keybinds in Options</button><div id="sub">Choose your loadout</div></div>
-<div id="low"><div class="row" id="maps"><button class="k sel" data-map="arena">Arena map</button><button class="k" data-map="col">Mini colosseum</button></div><div class="row" id="tabs"><button class="k sel" data-m="pvp">PvP</button><button class="k" data-m="pve">PvE waves</button><button class="k" data-m="practice">Practice</button><button class="k" data-m="mp">Multiplayer mode</button></div><div class="row" id="texrow"><span>Textures</span><label class="k" style="width:auto;padding:6px 14px">Add All Assets Pack 26.3 (.zip)<input id="tp" type="file" accept=".zip" multiple hidden></label></div><small id="texmsg">Add the pack once to use its textures</small><div class="row" id="mp" style="display:none;flex-wrap:wrap"><select class="k" id="mptype" style="width:auto"><option value="pvp">1v1 PvP</option><option value="pve">PvE waves, up to 4</option></select><button class="k" id="mphost" style="width:auto;padding:6px 14px">Host room</button><input class="k" id="mpcode" maxlength="5" placeholder="Room code" style="width:130px"><button class="k" id="mpjoin" style="width:auto;padding:6px 14px">Join</button><div id="mpmsg" style="width:100%"></div></div><div id="tip"></div><div class="row" id="kits"></div><button class="k" id="go">Start match</button><button class="k" id="edit" style="width:auto;padding:6px 18px">Sort this kit’s loot</button>
+<div id="low"><div class="row" id="maps"><button class="k sel" data-map="arena">Arena map</button><button class="k" data-map="col">Mini colosseum</button></div><div class="row" id="tabs"><button class="k sel" data-m="pvp">PvP</button><button class="k" data-m="pve">PvE waves</button><button class="k" data-m="practice">Practice</button><button class="k" data-m="mp">Multiplayer mode</button></div><div class="row" id="texrow"><span>Textures</span><label class="k" style="width:auto;padding:6px 14px">Add All Assets Pack 26.3 (.zip)<input id="tp" type="file" accept=".zip" multiple hidden></label><button class="k" id="texexp" style="width:auto;padding:6px 14px;display:none">Export textures</button></div><textarea id="texout" readonly style="display:none;width:min(560px,90vw);height:80px;font-size:11px"></textarea><small id="texmsg">Add the pack once to use its textures</small><div class="row" id="mp" style="display:none;flex-wrap:wrap"><select class="k" id="mptype" style="width:auto"><option value="pvp">1v1 PvP</option><option value="pve">PvE waves, up to 4</option></select><button class="k" id="mphost" style="width:auto;padding:6px 14px">Host room</button><input class="k" id="mpcode" maxlength="5" placeholder="Room code" style="width:130px"><button class="k" id="mpjoin" style="width:auto;padding:6px 14px">Join</button><div id="mpmsg" style="width:100%"></div></div><div id="tip"></div><div class="row" id="kits"></div><button class="k" id="go">Start match</button><button class="k" id="edit" style="width:auto;padding:6px 18px">Sort this kit’s loot</button>
 <div class="row"><button class="k" id="ob" style="width:auto;padding:6px 14px">Options</button></div>
 <small>1-4 pick kit, Enter starts. Click attack or break planks, right click use, F offhand, Q drop, E inventory, V mouse lock, scroll wheel switches slots, Esc menu</small></div></div>
 <div id="inv"><div id="editbar"><div id="editname"></div><button class="k" id="save" style="width:auto;padding:6px 18px">Save layout</button> <button class="k" id="resetkit" style="width:auto;padding:6px 18px">Reset to default</button></div><h2 style="margin:0">Inventory</h2><div>Armor</div><div class="row" id="invarm"></div><div id="invarmt" style="font-size:13px"></div><div>Offhand</div><div class="row" id="invoff"></div><div>Storage</div><div id="invmain"></div><div>Hotbar</div><div id="invbar"></div><div id="invname"></div><small>Click an item, then click another slot to swap them. In a match, press the inventory key again to close.</small></div>
@@ -321,6 +325,7 @@ function useTex(on){van=on;saveTex();
     if(!im)x.drawImage(b.orig,0,0);else{const w=im.width;x.drawImage(im,0,0,w,w,0,0,16,16);if(tint){x.globalCompositeOperation='multiply';x.fillStyle=tint;x.fillRect(0,0,16,16);x.globalCompositeOperation='destination-in';x.drawImage(im,0,0,w,w,0,0,16,16)}if(b.k=='oak_leaves'){x.globalCompositeOperation='destination-over';x.fillStyle='#24501a';x.fillRect(0,0,16,16)}}
     x.globalCompositeOperation='source-over';b.t.needsUpdate=true}
   $('texmsg').textContent=on&&!Object.keys(pack).length?'Add the pack once to use its textures':on?Object.keys(pack).length+' texture files loaded':'';
+  $('texexp').style.display=Object.keys(pack).length&&!Object.keys(BUILTIN_PACK).length?'':'none';
   lastBar='';if(me){setHand(me.kit);setOff()}if(bot&&botMesh)botEquip(bot.kit)}
 $('keytip').onclick=()=>$('ob').click();
 /*zip*/
@@ -330,9 +335,12 @@ async function readZip(file,keep){const u=new Uint8Array(await file.arrayBuffer(
     o+=46+nl+v.getUint16(o+30,true)+v.getUint16(o+32,true)}return out}
 /*endzip*/
 const NEED=new Set([...['netherite','diamond','iron'].flatMap(m=>['sword','axe','spear','pickaxe'].map(t=>m+'_'+t)),...Object.values(VN),'mace','bow','arrow','elytra','shulker_box','grass_block_top','grass_block_side','dirt','stone','oak_log','oak_leaves']);
+const BUILTIN_PACK={/*PACKSTART*/
+/*PACKEND*/};
 const zipKey=n=>{const m=n.match(/textures\/(?:item|block)\/(\w+)\.png$/);return m&&NEED.has(m[1])?m[1]:null};
 const addTex=(n,u)=>new Promise(done=>{const img=new Image();img.onload=()=>new T.TextureLoader().load(u,t=>{t.magFilter=T.NearestFilter;t.minFilter=T.NearestFilter;pack[n]={t,u,img};done()});img.onerror=done;img.src=u});
-function saveTex(){try{const f={};for(const n in pack)f[n]=pack[n].u;localStorage.setItem('pvptex',JSON.stringify({van,f}))}catch(e){}}
+$('texexp').onclick=()=>{const f={};for(const n in pack)f[n]=pack[n].u;const j=JSON.stringify(f),o=$('texout');o.style.display='block';o.value=j;o.focus();o.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([j],{type:'application/json'}));a.download='texture_pack.json';a.click()}catch(e){}$('texmsg').textContent=(ok?'Copied! ':'')+Object.keys(f).length+' textures exported. Paste them into the chat, or attach texture_pack.json'};
+function saveTex(){if(Object.keys(BUILTIN_PACK).length)return;try{const f={};for(const n in pack)f[n]=pack[n].u;localStorage.setItem('pvptex',JSON.stringify({van,f}))}catch(e){}}
 $('tp').onchange=async e=>{let msg='';for(const file of e.target.files){try{if(/\.zip$/i.test(file.name)){const found=await readZip(file,zipKey);if(!Object.keys(found).length)msg='No item or block textures found in that zip';for(const n in found)await addTex(n,found[n])}
     else{const u=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(file)});await addTex(file.name.replace(/\.png$/i,'').toLowerCase(),u)}}catch(x){msg='Could not read '+file.name}}
   e.target.value='';useTex(true);if(msg)$('texmsg').textContent=msg};
@@ -408,6 +416,9 @@ $('save').onclick=()=>done(true);$('resetkit').onclick=()=>done(false);$('edit')
 function setMap(m){map=m;arenaObjs.forEach(o=>o.visible=m=='arena');colo.visible=m=='col';pillars.length=0;if(m=='arena')pillars.push(...arenaPillars);
   for(const b of $('maps').children)b.classList.toggle('sel',b.dataset.map==m)}
 for(const b of $('maps').children)b.onclick=()=>setMap(b.dataset.map);
+let combo=0,comboT=0,holdT=0,hmT;
+function hm(crit){const e=$('hm');e.style.setProperty('--h',crit?'#ff3a3a':'#fff');e.classList.add('on');clearTimeout(hmT);hmT=setTimeout(()=>e.classList.remove('on'),crit?220:130)}
+function dnum(v,crit,mine){const d=document.createElement('div');d.className='dn';d.textContent='-'+(Math.round(v*10)/10)+(mine&&combo>1?'  x'+combo:'');d.style.color=crit?'#ffd23a':mine?'#fff':'#ff5a5a';d.style.fontSize=(crit?30:mine?22:18)+'px';d.style.marginLeft=(mine?20+Math.random()*60:-90-Math.random()*40)+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),760)}
 function pop(t){const p=$('pop');p.textContent=t;clearTimeout(p.t);p.t=setTimeout(()=>p.textContent='',600)}
 addEventListener('keyup',e=>{const k=e.key.toLowerCase();if(me&&(k==B.forward||k==B.sprint))me.noSprint=false});
 let paused=false,pausedAt=0;
@@ -477,7 +488,7 @@ function useItem(a,b,it){
   else return;
   a.icd[it]=K[it].cd;if(a===me)swing=.25;else bswing=.25;
 }
-function aimHit(b,reach){const o=new T.Vector3(me.p.x,me.p.y+eye(me),me.p.z),dir=new T.Vector3(0,0,-1).applyEuler(cam.rotation),hit=new T.Vector3(),bx=new T.Box3(new T.Vector3(b.p.x-.45,b.p.y,b.p.z-.45),new T.Vector3(b.p.x+.45,b.p.y+1.9,b.p.z+.45));return !!new T.Ray(o,dir).intersectBox(bx,hit)&&hit.distanceTo(o)<=reach}
+function aimHit(b,reach){const o=new T.Vector3(me.p.x,me.p.y+eye(me),me.p.z),dir=new T.Vector3(0,0,-1).applyEuler(cam.rotation),hit=new T.Vector3(),bx=new T.Box3(new T.Vector3(b.p.x-.58,b.p.y-.1,b.p.z-.58),new T.Vector3(b.p.x+.58,b.p.y+2,b.p.z+.58));return !!new T.Ray(o,dir).intersectBox(bx,hit)&&hit.distanceTo(o)<=reach}
 const swapped=()=>me.swapT>0&&K[me.swapFrom]?K[me.swapFrom]:null;
 function playerAttack(){const st=swapped()||me.k;if(me.kit=='spear'){const ch=swapped()?me.swapCh:Math.min(1,me.at/me.k.cd);if(counting||ch<1)return;if(me.food<=6){pop('Too hungry to lunge');return}me.ex+=3;
     const f=fwd(me.yaw);me.kx+=f[0]*18;me.kz+=f[1]*18;burst(me.p,0xcfd6de);beep(520,.1)}
@@ -510,8 +521,8 @@ function attack(a,b){
     {const fb=fwd(b.yaw);if(b.blk&&-(dx*fb[0]+dz*fb[1])>0){if(a.kit=='axe'){b.sdis=5;b.blk=false;beep(80,.3);burst(b.p,0xb08a4a)}else beep(120,.15);b.kx+=dx/hd*a.k.kb*.3;b.kz+=dz/hd*a.k.kb*.3;return}}
     b.iv=.5;burst(b.p,0xcc2222);beep(a===me?220:150,.12);if(sw)pop('Attribute swap!');
     if(crit){burst(b.p,0xffe14a);burst(b.p,0xffffff);beep(660,.12);if(a===me)pop('Critical hit!')}
-    if(a===me&&a.kit=='sword'&&a.ground&&!a.sprint&&ch>.9)for(const o of foes)if(o!==b&&Math.hypot(o.p.x-b.p.x,o.p.z-b.p.z)<2.5){dmgE(o,2*(a.wm||1)*o.am);o.hurt=.2;o.kx+=dx/hd*4;o.kz+=dz/hd*4;burst(o.p,0xffffff);pop('Sweep!')}const kk=st.kb*(a.sprint&&ch>.9?1.6:1)*(1-b.kres);dmgE(b,dmg);b.hurt=.2;b.kx+=dx/hd*kk;b.kz+=dz/hd*kk;if(b.ground){b.vy=4;b.ground=false}
-    if(b===me)flashMe();else hitT=.15;if(a===me&&a.sprint)a.noSprint=true;
+    if(a===me&&a.kit=='sword'&&a.ground&&!a.sprint&&ch>.9)for(const o of foes)if(o!==b&&Math.hypot(o.p.x-b.p.x,o.p.z-b.p.z)<2.5){dmgE(o,2*(a.wm||1)*o.am);o.hurt=.2;o.kx+=dx/hd*4;o.kz+=dz/hd*4;burst(o.p,0xffffff);pop('Sweep!')}const kk=st.kb*(a.sprint&&ch>.9?1.6:1)*(1-b.kres);dmgE(b,dmg);b.hurt=.2;if(a===me){comboT=2;combo++;cam.fov=Math.max(60,cam.fov-(crit?7:4));dnum(dmg,crit,true)}else if(b===me){combo=0;dnum(dmg,false,false)}b.kx+=dx/hd*kk;b.kz+=dz/hd*kk;if(b.ground){b.vy=4;b.ground=false}
+    if(b===me)flashMe();else{hitT=.15;hm(crit)}if(a===me&&a.sprint)a.noSprint=true;
   }
 }
 const solid=(x,y,z)=>pillars.some(q=>Math.abs(x-q[0])<q[2]&&Math.abs(z-q[1])<q[2]&&y<q[3]);
@@ -658,6 +669,7 @@ function loop(n){requestAnimationFrame(loop);document.documentElement.classList.
       if(hitBy(pr.o,pp))hit=true;
       if(hit){if(pr.kind=='pearl')pearlLand(pr);else windBoom(pp);scene.remove(pr.m);projs.splice(i,1)}}
     if(!mouseLock)noLockT+=dt;else noLockT=0;if(noLockT>1.2&&!showCur)lockErr=true;
+    comboT-=dt;if(comboT<=0)combo=0;holdT-=dt;if((mdown&1)&&holdT<=0&&!optOpen&&!invOpen&&!paused&&!counting&&me.kit!='spear'&&!me.k.use&&me.at>=me.k.cd){holdT=Math.max(.25,me.k.cd*.9);playerAttack()}
     hitT-=dt;$('cross').style.setProperty('--c',hitT>0?'#f33':(aimed(me.k.use?3.3:me.k.reach+.3)?'#ffb02e':'#fff'));
     hud();
   }
@@ -687,7 +699,8 @@ me=ent(0,14,'sword','sword');bot=ent(0,-14,'sword','sword');botMesh=humanoid(0x4
 names.forEach(n=>{const b=document.createElement('button');b.className='k';b.dataset.k=n;b.innerHTML='<img alt="" src="'+ICU(ICON[n])+'">'+KITS[n].n;b.onclick=()=>pick(n);$('kits').appendChild(b)});
 toMenu();
 requestAnimationFrame(loop);
-(async()=>{try{const o=JSON.parse(localStorage.getItem('pvptex'));if(!o)return;for(const n in o.f)await addTex(n,o.f[n]);useTex(true)}catch(e){}})();
+(async()=>{try{const ks=Object.keys(BUILTIN_PACK);if(ks.length){for(const n of ks)await addTex(n,BUILTIN_PACK[n]);useTex(true);$('texrow').style.display='none';$('texmsg').style.display='none';return}}catch(e){}
+  try{const o=JSON.parse(localStorage.getItem('pvptex'));if(!o)return;for(const n in o.f)await addTex(n,o.f[n]);useTex(true)}catch(e){}})();
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js"></script>
 <script>
