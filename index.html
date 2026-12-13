@@ -94,7 +94,7 @@ body.menu #held,body.menu #look{display:none}
 <div id="banner"></div><div id="pause"><h2>Game paused</h2><button class="k" id="resume">Back to game</button><button class="k" id="quit">Main menu</button></div><div id="count"></div><div id="pop"></div><div id="look"></div><div id="held"></div><div id="htip"></div>
 <div id="shop"><h2 id="shoph"></h2><div id="goods" class="row"></div><button class="k" id="next">Start next wave</button></div>
 <div id="menu"><div><h1>BLOCK PVP 3D</h1><button class="k" id="keytip" style="width:auto;padding:4px 10px;font-size:12px">Tip: change your keybinds in Options</button><div id="sub">Choose your loadout</div></div>
-<div id="low"><div class="row" id="maps"><button class="k sel" data-map="arena">Arena map</button><button class="k" data-map="col">Mini colosseum</button></div><div class="row" id="tabs"><button class="k sel" data-m="pvp">PvP</button><button class="k" data-m="pve">PvE waves</button><button class="k" data-m="practice">Practice</button><button class="k" data-m="mp">Multiplayer mode</button></div><div class="row" id="texrow"><span>Textures</span><label class="k" style="width:auto;padding:6px 14px">Add All Assets Pack 26.3 (.zip)<input id="tp" type="file" accept=".zip" multiple hidden></label><button class="k" id="texexp" style="width:auto;padding:6px 14px;display:none">Export textures</button></div><textarea id="texout" readonly style="display:none;width:min(560px,90vw);height:80px;font-size:11px"></textarea><small id="texmsg">Add the pack once to use its textures</small><div class="row" id="mp" style="display:none;flex-wrap:wrap"><select class="k" id="mptype" style="width:auto"><option value="pvp">1v1 PvP</option><option value="pve">PvE waves, up to 4</option></select><button class="k" id="mphost" style="width:auto;padding:6px 14px">Host room</button><input class="k" id="mpcode" maxlength="5" placeholder="Room code" style="width:130px"><button class="k" id="mpjoin" style="width:auto;padding:6px 14px">Join</button><div id="mpmsg" style="width:100%"></div></div><div id="tip"></div><div class="row" id="kits"></div><button class="k" id="go">Start match</button><button class="k" id="edit" style="width:auto;padding:6px 18px">Sort this kit’s loot</button>
+<div id="low"><div class="row" id="maps"><button class="k sel" data-map="arena">Arena map</button><button class="k" data-map="col">Mini colosseum</button></div><div class="row" id="tabs"><button class="k sel" data-m="pvp">PvP</button><button class="k" data-m="pve">PvE waves</button><button class="k" data-m="practice">Practice</button><button class="k" data-m="mp">Multiplayer mode</button></div><div class="row" id="diffrow"><span>NPC difficulty</span><button class="k" data-d="easy" style="width:auto;padding:6px 14px">Easy</button><button class="k sel" data-d="normal" style="width:auto;padding:6px 14px">Normal</button><button class="k" data-d="hard" style="width:auto;padding:6px 14px">Hard</button></div><div class="row" id="texrow"><span>Textures</span><label class="k" style="width:auto;padding:6px 14px">Add All Assets Pack 26.3 (.zip)<input id="tp" type="file" accept=".zip" multiple hidden></label><button class="k" id="texexp" style="width:auto;padding:6px 14px;display:none">Export textures</button></div><textarea id="texout" readonly style="display:none;width:min(560px,90vw);height:80px;font-size:11px"></textarea><small id="texmsg">Add the pack once to use its textures</small><div class="row" id="mp" style="display:none;flex-wrap:wrap"><select class="k" id="mptype" style="width:auto"><option value="pvp">1v1 PvP</option><option value="pve">PvE waves, up to 4</option></select><button class="k" id="mphost" style="width:auto;padding:6px 14px">Host room</button><input class="k" id="mpcode" maxlength="5" placeholder="Room code" style="width:130px"><button class="k" id="mpjoin" style="width:auto;padding:6px 14px">Join</button><div id="mpmsg" style="width:100%"></div></div><div id="tip"></div><div class="row" id="kits"></div><button class="k" id="go">Start match</button><button class="k" id="edit" style="width:auto;padding:6px 18px">Sort this kit’s loot</button>
 <div class="row"><button class="k" id="ob" style="width:auto;padding:6px 14px">Options</button></div>
 <small>1-4 pick kit, Enter starts. Click attack or break planks, right click use, F offhand, Q drop, E inventory, V mouse lock, scroll wheel switches slots, Esc menu</small></div></div>
 <div id="inv"><div id="editbar"><div id="editname"></div><button class="k" id="save" style="width:auto;padding:6px 18px">Save layout</button> <button class="k" id="resetkit" style="width:auto;padding:6px 18px">Reset to default</button></div><h2 style="margin:0">Inventory</h2><div>Armor</div><div class="row" id="invarm"></div><div id="invarmt" style="font-size:13px"></div><div>Offhand</div><div class="row" id="invoff"></div><div>Storage</div><div id="invmain"></div><div>Hotbar</div><div id="invbar"></div><div id="invname"></div><small>Click an item, then click another slot to swap them. In a match, press the inventory key again to close.</small></div>
@@ -335,6 +335,11 @@ async function readZip(file,keep){const u=new Uint8Array(await file.arrayBuffer(
     o+=46+nl+v.getUint16(o+30,true)+v.getUint16(o+32,true)}return out}
 /*endzip*/
 const NEED=new Set([...['netherite','diamond','iron'].flatMap(m=>['sword','axe','spear','pickaxe'].map(t=>m+'_'+t)),...Object.values(VN),'mace','bow','arrow','elytra','shulker_box','grass_block_top','grass_block_side','dirt','stone','oak_log','oak_leaves']);
+const DIFFS={easy:{turn:.5,spd:.85,sh:3,jmp:.4,dmg:.6,am:1.35,miss:.35,smart:false},normal:{turn:1,spd:1,sh:1,jmp:1,dmg:1,am:1,miss:0},hard:{turn:1.6,spd:1.12,sh:.3,jmp:1.6,dmg:1.25,am:.8,miss:0,smart:true}};
+let DF=DIFFS.normal;
+function setDiff(n){if(!DIFFS[n])n='normal';DF=DIFFS[n];document.querySelectorAll('#diffrow button').forEach(x=>x.classList.toggle('sel',x.dataset.d==n));try{localStorage.setItem('pvpdiff',n)}catch(e){}}
+document.querySelectorAll('#diffrow button').forEach(x=>x.onclick=()=>setDiff(x.dataset.d));
+try{setDiff(localStorage.getItem('pvpdiff')||'normal')}catch(e){}
 const BUILTIN_PACK={/*PACKSTART*/
 /*PACKEND*/};
 const zipKey=n=>{const m=n.match(/textures\/(?:item|block)\/(\w+)\.png$/);return m&&NEED.has(m[1])?m[1]:null};
@@ -380,7 +385,7 @@ let mode='pvp',foes=[],wave=0,coins=0;
 function clearFoes(){for(const f of foes)scene.remove(f.mesh);foes=[];if(botMesh)scene.remove(botMesh)}
 function use(f){bot=f;botMesh=f.mesh;bswing=f.sw}
 function mkFoe(kn,x,z,item,col,o){const e=ent(x,z,kn,item);Object.assign(e,{mesh:humanoid(col),sw:0,yaw:Math.PI,react:0,back:0,eat:0,type:'bot'},o);if(item!='fist'&&item!='bow')e.off='shield';if(kn=='uhc')e.off=null;scene.add(e.mesh);bot=e;botMesh=e.mesh;botEquip(item);return e}
-function mkBot(kn,x,z,o){const k=KITS[kn],e=mkFoe(kn,x,z,k.slots.find(i=>WEAP.includes(i)),k.ac,Object.assign({name:k.n+' bot',coin:15},o));e.cnt.apple=o.apples??Math.min(k.ap,6);e.cnt.arrow=kn=='uhc'?(o.smart?30:8):0;return e}
+function mkBot(kn,x,z,o){const k=KITS[kn],e=mkFoe(kn,x,z,k.slots.find(i=>WEAP.includes(i)),k.ac,Object.assign({name:k.n+' bot',coin:15},o));e.cnt.apple=o.apples??Math.min(k.ap,6);e.cnt.arrow=kn=='uhc'?(o.smart?30:8):0;e.am*=DF.am;if(DF.smart!==undefined)e.smart=DF.smart;return e}
 function mob(type){const a=Math.random()*6.283,z=type=='zombie';const e=mkFoe('sword',Math.cos(a)*17,-Math.abs(Math.sin(a))*17,z?'fist':'bow',z?0x3f7f4a:0xc9c9c9,{type,name:z?'Zombie':'Skeleton',coin:z?2:3});e.hp=12;e.am=1;e.off=null;e.kres=0;
   if(!z)e.mesh.scale.set(.85,1,.85);return e}
 function nextWave(){wave++;reset();clearFoes();const many=(t,n)=>{for(let i=0;i<n;i++)foes.push(mob(t))},b=(kn,x,o)=>foes.push(mkBot(kn,x,-14,Object.assign({am:.45,apples:2},o)));
@@ -450,7 +455,7 @@ function dmgE(e,n){if(e.abs>0){const t=Math.min(e.abs,n);e.abs-=t;n-=t}e.hp-=n}
 function eatApple(e){e.food=Math.min(20,e.food+4);e.cnt.apple--;e.abs=Math.max(e.abs,4);e.reg=5;if(e===me||true)beep(500,.15)}
 function aimDir(a){if(a===me)return new T.Vector3(0,0,-1).applyEuler(cam.rotation);const f=fwd(a.yaw);return new T.Vector3(f[0],.3,f[1]).normalize()}
 function throwProj(a,kind,speed,g,dir){const m=kind=='pearl'?ball('#1f7a62','#0e4a3c'):ball('#e6f4ff','#8fc0e0');m.position.set(a.p.x,a.p.y+1.5,a.p.z);scene.add(m);projs.push({m,v:dir.clone().multiplyScalar(speed),o:a,kind,g,t:6})}
-function windBoom(pp){for(const e of [me,...foes]){const dx=e.p.x-pp.x,dy=e.p.y+.9-pp.y,dz=e.p.z-pp.z,dist=Math.hypot(dx,dy,dz);if(dist<3.5){const s=1-dist/3.5,h=Math.hypot(dx,dz)||1;e.kx+=dx/h*10*s;e.kz+=dz/h*10*s;e.vy=Math.max(e.vy,18*s+2);e.ground=false;e.peak=e.p.y}}burst({x:pp.x,y:pp.y-1.2,z:pp.z},0xdff3ff);beep(300,.2)}
+function windBoom(pp){for(const e of [me,...foes]){const dx=e.p.x-pp.x,dy=e.p.y+.9-pp.y,dz=e.p.z-pp.z,dist=Math.hypot(dx,dy,dz);if(dist<3.5){const s=1-dist/3.5,h=Math.hypot(dx,dz)||1;e.kx+=dx/h*10*s;e.kz+=dz/h*10*s;e.vy=Math.max(e.vy,Math.min(25.4,34*s+2));e.ground=false;e.peak=e.p.y}}burst({x:pp.x,y:pp.y-1.2,z:pp.z},0xdff3ff);beep(300,.2)}
 function pearlLand(pr){const o=pr.o,pp=pr.m.position;o.p.x=Math.max(-A+1,Math.min(A-1,pp.x));o.p.z=Math.max(-A+1,Math.min(A-1,pp.z));o.p.y=0;o.vy=0;o.kx=o.kz=0;dmgE(o,5);o.hurt=.2;burst(o.p,0x8a2be2);beep(700,.1);if(o===me)flashMe()}
 function fireBow(a,b,pw){if(a.cnt.arrow<=0)return;a.cnt.arrow--;shoot(a,b,pw);a.icd.bow=.3;if(a===me)swing=.25;else bswing=.25;beep(350,.1)}
 function hazard(arr,a,f,dist,size,col,t){const x=a.p.x+f[0]*dist,z=a.p.z+f[1]*dist;const m=new T.Mesh(new T.BoxGeometry(size,.06,size),new T.MeshBasicMaterial({color:col,transparent:true,opacity:.65}));m.position.set(x,.05,z);scene.add(m);arr.push({x,z,t,m})}
@@ -490,7 +495,11 @@ function useItem(a,b,it){
 }
 function aimHit(b,reach){const o=new T.Vector3(me.p.x,me.p.y+eye(me),me.p.z),dir=new T.Vector3(0,0,-1).applyEuler(cam.rotation),hit=new T.Vector3(),bx=new T.Box3(new T.Vector3(b.p.x-.58,b.p.y-.1,b.p.z-.58),new T.Vector3(b.p.x+.58,b.p.y+2,b.p.z+.58));return !!new T.Ray(o,dir).intersectBox(bx,hit)&&hit.distanceTo(o)<=reach}
 const swapped=()=>me.swapT>0&&K[me.swapFrom]?K[me.swapFrom]:null;
-function playerAttack(){const st=swapped()||me.k;if(me.kit=='spear'){const ch=swapped()?me.swapCh:Math.min(1,me.at/me.k.cd);if(counting||ch<1)return;if(me.food<=6){pop('Too hungry to lunge');return}me.ex+=3;
+function catchPearl(){if(counting||me.k.use)return false;const o=new T.Vector3(me.p.x,me.p.y+eye(me),me.p.z),dir=new T.Vector3(0,0,-1).applyEuler(cam.rotation);
+  for(let i=projs.length-1;i>=0;i--){const pr=projs[i];if(pr.kind!='pearl'||pr.o===me)continue;const v=pr.m.position.clone().sub(o),t=v.dot(dir);if(t<0||t>5||v.clone().addScaledVector(dir,-t).length()>1.2)continue;
+    const pp=pr.m.position;scene.remove(pr.m);projs.splice(i,1);me.cnt.pearl++;lastBar='';swing=.25;me.at=0;burst({x:pp.x,y:pp.y-1.2,z:pp.z},0x8a2be2);burst({x:pp.x,y:pp.y-1.2,z:pp.z},0xffffff);beep(880,.12);pop('Pearl caught!');return true}
+  return false}
+function playerAttack(){if(catchPearl())return;const st=swapped()||me.k;if(me.kit=='spear'){const ch=swapped()?me.swapCh:Math.min(1,me.at/me.k.cd);if(counting||ch<1)return;if(me.food<=6){pop('Too hungry to lunge');return}me.ex+=3;
     const f=fwd(me.yaw);me.kx+=f[0]*18;me.kz+=f[1]*18;burst(me.p,0xcfd6de);beep(520,.1)}
   const hits=foes.filter(o=>aimHit(o,st.reach+.3));if(me.kit!='spear'){const t=aimed(st.reach+.3)||foes[0];if(t){bot=t;botMesh=t.mesh;attack(me,t)}return}
   const at=me.at;swing=.25;for(const t of hits.length?hits:foes.slice(0,1)){me.at=at;bot=t;botMesh=t.mesh;attack(me,t)}me.at=0}
@@ -514,15 +523,15 @@ function attack(a,b){
   if(a!==me&&a.kit=='spear'){if(ch>=1&&hd>3){a.kx+=f[0]*12;a.kz+=f[1]*12}}
   if(st===K.spear&&hd<3){if(a===me)pop('Too close for the spear');return}
   if(!blocked(a,b)&&(a===me?aimHit(b,st.reach+.3):(d<st.reach+(a.kit=='spear'?.3:1.2)&&(f[0]*dx+f[1]*dz)/hd>.3))){
-    if(b.iv>0)return;let dmg=st.dmg,crit=false;const fall=a.peak-a.p.y;
-    if(a.kit=='mace'){if(!a.ground&&a.vy<0&&fall>1.5){dmg+=fall<=3?4*fall:fall<=8?12+2*(fall-3):22+(fall-8);a.vy=6;a.peak=a.p.y+1}}
+    if(b.iv>0)return;let dmg=st.dmg,crit=false,smash=0;const fall=a.peak-a.p.y;
+    if(a.kit=='mace'){if(!a.ground&&a.vy<0&&fall>1.5){dmg+=fall<=3?4*fall:fall<=8?12+2*(fall-3):22+(fall-8);smash=1}}
     else if(st!==K.spear&&!a.ground&&a.vy<0&&!a.sprint&&ch>.85){dmg*=1.5;crit=true}
-    dmg*=(.2+.8*ch*ch)*(a.wm||1);dmg*=b.am;
+    dmg*=(.2+.8*ch*ch)*(a.wm||1)*(foes.includes(a)?DF.dmg:1);dmg*=b.am;
     {const fb=fwd(b.yaw);if(b.blk&&-(dx*fb[0]+dz*fb[1])>0){if(a.kit=='axe'){b.sdis=5;b.blk=false;beep(80,.3);burst(b.p,0xb08a4a)}else beep(120,.15);b.kx+=dx/hd*a.k.kb*.3;b.kz+=dz/hd*a.k.kb*.3;return}}
-    b.iv=.5;burst(b.p,0xcc2222);beep(a===me?220:150,.12);if(sw)pop('Attribute swap!');
+    b.iv=.5;burst(b.p,0xcc2222);if(smash){a.vy=6;a.peak=a.p.y+1;burst(b.p,0xdff3ff);burst(b.p,0xffe14a);beep(90,.25);if(a===me)pop('Smash!')}beep(a===me?220:150,.12);if(sw)pop('Attribute swap!');
     if(crit){burst(b.p,0xffe14a);burst(b.p,0xffffff);beep(660,.12);if(a===me)pop('Critical hit!')}
-    if(a===me&&a.kit=='sword'&&a.ground&&!a.sprint&&ch>.9)for(const o of foes)if(o!==b&&Math.hypot(o.p.x-b.p.x,o.p.z-b.p.z)<2.5){dmgE(o,2*(a.wm||1)*o.am);o.hurt=.2;o.kx+=dx/hd*4;o.kz+=dz/hd*4;burst(o.p,0xffffff);pop('Sweep!')}const kk=st.kb*(a.sprint&&ch>.9?1.6:1)*(1-b.kres);dmgE(b,dmg);b.hurt=.2;if(a===me){comboT=2;combo++;cam.fov=Math.max(60,cam.fov-(crit?7:4));dnum(dmg,crit,true)}else if(b===me){combo=0;dnum(dmg,false,false)}b.kx+=dx/hd*kk;b.kz+=dz/hd*kk;if(b.ground){b.vy=4;b.ground=false}
-    if(b===me)flashMe();else{hitT=.15;hm(crit)}if(a===me&&a.sprint)a.noSprint=true;
+    if(a===me&&a.kit=='sword'&&a.ground&&!a.sprint&&ch>.9)for(const o of foes)if(o!==b&&Math.hypot(o.p.x-b.p.x,o.p.z-b.p.z)<2.5){dmgE(o,2*(a.wm||1)*o.am);o.hurt=.2;o.kx+=dx/hd*4;o.kz+=dz/hd*4;burst(o.p,0xffffff);pop('Sweep!')}const kk=st.kb*(a.sprint&&ch>.9?1.6:1)*(1-b.kres);dmgE(b,dmg);b.hurt=.2;if(a===me){comboT=2;combo++;cam.fov=Math.max(60,cam.fov-((crit||smash)?9:4));dnum(dmg,crit||smash,true)}else if(b===me){combo=0;dnum(dmg,false,false)}b.kx+=dx/hd*kk;b.kz+=dz/hd*kk;if(b.ground){b.vy=4;b.ground=false}
+    if(b===me)flashMe();else{hitT=.15;hm(crit||smash)}if(a===me&&a.sprint)a.noSprint=true;
   }
 }
 const solid=(x,y,z)=>pillars.some(q=>Math.abs(x-q[0])<q[2]&&Math.abs(z-q[1])<q[2]&&y<q[3]);
@@ -553,7 +562,7 @@ function botAI(dt){
   const dx=me.p.x-bot.p.x,dz=me.p.z-bot.p.z,d=Math.hypot(dx,dz)||1,nx=dx/d,nz=dz/d;
   const ws=KITS[bot.kn].slots.filter(s=>WEAP.includes(s)),has=w=>ws.includes(w),inK=w=>KITS[bot.kn].slots.includes(w);
   // turn toward the player at a limited speed
-  const ty=Math.atan2(-dx,-dz),dy=Math.atan2(Math.sin(ty-bot.yaw),Math.cos(ty-bot.yaw));bot.yaw+=Math.max(-(bot.smart?22:11)*dt,Math.min((bot.smart?22:11)*dt,dy));
+  const ty=Math.atan2(-dx,-dz),dy=Math.atan2(Math.sin(ty-bot.yaw),Math.cos(ty-bot.yaw));bot.yaw+=Math.max(-(bot.smart?22:11)*DF.turn*dt,Math.min((bot.smart?22:11)*DF.turn*dt,dy));
   bt-=dt;if(bt<0){bs=Math.random()<.5?-1:1;bt=.5+Math.random()*1.1}
   bot.back-=dt;bot.react-=dt;bot.eat-=dt;
   // --- threat reading
@@ -578,7 +587,7 @@ function botAI(dt){
   const smashing=bot.kn=='mace'&&!bot.ground&&bot.wind>0&&bot.kit!='mace';
   const wantAtk=bot.at>=bot.k.cd&&inReach&&!smashing;
   if(canSh&&threat&&!wantAtk){bot.shT=(bot.shT||0)+dt}else bot.shT=0;
-  bot.blk=canSh&&(bot.shT>(bot.smart?.03:.14)||(bot.blk&&threat&&!wantAtk));
+  bot.blk=canSh&&(bot.shT>(bot.smart?.03:.14)*DF.sh||(bot.blk&&threat&&!wantAtk));
   // --- movement
   const want=bot.k.reach*.8;let ix=0,iz=0;
   if(bot.back>0){ix=-nx;iz=-nz}
@@ -590,13 +599,13 @@ function botAI(dt){
   bot.sprint=d>want+1.2&&bot.back<=0&&!bot.blk;
   const chg=bot.chg>0;if(chg){ix=nx;iz=nz;bot.blk=false;bot.sprint=true}[ix,iz]=steer(bot,ix,iz);
   const spd=bot.blk?1.3:bot.sprint?5.6:4.32;const bx=bot.p.x,bz=bot.p.z;
-  physics(bot,dt,ix,iz,spd*(bot.smart?1.15:1));
+  physics(bot,dt,ix,iz,spd*(bot.smart?1.15:1)*DF.spd);
   bot.wt+=Math.hypot(bot.p.x-bx,bot.p.z-bz);
   // --- attack
   if(!bot.blk&&bot.ground&&bot.kit!='mace'&&d<bot.k.reach+1&&bot.at>=bot.k.cd-.3&&bot.at<bot.k.cd&&Math.random()<dt*6){bot.vy=8.95;bot.ground=false}
   if(wantAtk&&!bot.blk&&!chg&&(bot.kit!='spear'||d>=2)){
     // jump for critical hits when the swing is almost ready
-    if(bot.kit=='mace'?(!bot.ground&&bot.vy<0&&bot.peak-bot.p.y>1.5):(bot.ground?Math.random()<dt*(bot.smart?8:2.5):bot.vy<0)){attack(bot,me);bot.back=.28}
+    if(bot.kit=='mace'?(!bot.ground&&bot.vy<0&&bot.peak-bot.p.y>1.5):(bot.ground?Math.random()<dt*(bot.smart?8:2.5)*DF.jmp:bot.vy<0)){{if(Math.random()<DF.miss){bot.at=0;bswing=.25}else attack(bot,me)}bot.back=.28}
   }
   // --- kit tricks
   if(bot.kn=='mace'&&bot.ground&&d<10&&d>2.5&&(bot.icd.wind||0)<=0&&(bot.wind||0)<=0&&bot.at>1.2&&Math.random()<dt*2){throwProj(bot,'wind',20,0,new T.Vector3(0,-1,0));bot.icd.wind=.5;bot.wind=3.5}
@@ -669,7 +678,7 @@ function loop(n){requestAnimationFrame(loop);document.documentElement.classList.
       if(hitBy(pr.o,pp))hit=true;
       if(hit){if(pr.kind=='pearl')pearlLand(pr);else windBoom(pp);scene.remove(pr.m);projs.splice(i,1)}}
     if(!mouseLock)noLockT+=dt;else noLockT=0;if(noLockT>1.2&&!showCur)lockErr=true;
-    comboT-=dt;if(comboT<=0)combo=0;holdT-=dt;if((mdown&1)&&holdT<=0&&!optOpen&&!invOpen&&!paused&&!counting&&me.kit!='spear'&&!me.k.use&&me.at>=me.k.cd){holdT=Math.max(.25,me.k.cd*.9);playerAttack()}
+    comboT-=dt;if(comboT<=0)combo=0;holdT-=dt;if((mdown&1)&&holdT<=0&&!optOpen&&!invOpen&&!paused&&!counting&&me.kit!='spear'&&!me.k.use&&me.at>=me.k.cd&&aimed(me.k.reach+.3)&&(me.kit!='mace'||(!me.ground&&me.vy<0&&me.peak-me.p.y>1.5))){holdT=Math.max(.25,me.k.cd*.9);playerAttack()}
     hitT-=dt;$('cross').style.setProperty('--c',hitT>0?'#f33':(aimed(me.k.use?3.3:me.k.reach+.3)?'#ffb02e':'#fff'));
     hud();
   }
